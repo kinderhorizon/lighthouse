@@ -105,3 +105,13 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Play Age Signals (ADR 0024): MainActivity asks Play for the age range
+    // on launch where a law requires the store to share it, and discards the
+    // answer. The library collects no data. FakeAgeSignalsManager, used by
+    // the unit test, ships inside the same artifact.
+    implementation("com.google.android.play:age-signals:0.0.6")
+
+    testImplementation("junit:junit:4.13.2")
+}

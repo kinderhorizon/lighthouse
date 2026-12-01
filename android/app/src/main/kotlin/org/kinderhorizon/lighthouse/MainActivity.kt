@@ -20,6 +20,11 @@ import kotlin.concurrent.thread
  *   Lighthouse (ADR 0015 amendment, see [receive]);
  * - `lighthouse/wifi`, described below.
  *
+ * On each fresh start it also asks Google Play for the user's age range,
+ * only where a law makes Play share it (California AB 1043, Brazil's Digital
+ * ECA), and discards the answer: see [AgeSignalRequest] and ADR 0024. It runs
+ * after the launch, never prompts, has no channel and never reaches Dart.
+ *
  * `lighthouse/wifi` reads the current Wi-Fi SSID for the bandit's
  * environmental context (ADR 0016).
  *
@@ -77,6 +82,8 @@ class MainActivity : FlutterActivity() {
         if (savedInstanceState == null) {
             File(cacheDir, INCOMING_DIR).deleteRecursively()
             receive(intent)
+            // Once per fresh launch; a recreated activity does not ask again.
+            AgeSignalRequest.startOnLaunch(this)
         }
     }
 
